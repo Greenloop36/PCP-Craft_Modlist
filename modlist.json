@@ -1,0 +1,13 @@
+{
+    "$schema": "./schema.json",
+    "mod_list": [
+        {
+            "name": "d",
+            "version": "1",
+            "source": "modrinth",
+            "mod_id": "67",
+            "status": "active",
+            "remarks": ["recommended"]
+        }
+    ]
+}

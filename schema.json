@@ -1,0 +1,54 @@
+{
+    "$schema": "https://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "properties": {
+        "mod_list": {
+            "type": "array",
+            "description": "The list of mods. Includes current and past mods.",
+            "required": [
+                "name",
+                "version",
+                "source",
+                "mod_id",
+                "status"
+            ],
+            "items": {
+                "type": "object",
+                "description": "Mod",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "The name of this mod. Not used for lookups."
+                    },
+                    "version": {
+                        "type": "string",
+                        "description": "The version of this mod to download, or to update to."
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "Where to download the mod from. This influences how the mod ID is used.",
+                        "enum": [ "modrinth", "curseforge" ],
+                        "default": "modrinth"
+                    },
+                    "mod_id": {
+                        "type": "string",
+                        "description": "The unique ID of the mod used for API requests."
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Whether the mod is in use or removed.",
+                        "enum": [ "active", "removed" ],
+                        "default": "active"
+                    },
+                    "remarks": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [ "recommended" ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
