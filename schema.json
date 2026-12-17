@@ -10,7 +10,9 @@
                 "version",
                 "source",
                 "mod_id",
-                "status"
+                "version_id",
+                "status",
+                "hash"
             ],
             "items": {
                 "type": "object",
@@ -23,6 +25,10 @@
                     "version": {
                         "type": "string",
                         "description": "The version of this mod to download, or to update to."
+                    },
+                    "version_id": {
+                        "type": "string",
+                        "description": "The ID of this mod's version."
                     },
                     "source": {
                         "type": "string",
@@ -46,6 +52,22 @@
                             "type": "string",
                             "enum": [ "recommended" ]
                         }
+                    },
+                    "hash": {
+                        "type": "string",
+                        "description": "The SHA-1 hash of the mod file for this version."
+                    },
+                    "hash512": {
+                        "type": "string",
+                        "description": "The SHA-512 hash of the mod file for this version."
+                    },
+                    "platform": {
+                        "type": "string",
+                        "description": "The platform for this mod. Used for finding versions on some mods.",
+                        "enum": [
+                            "neoforge",
+                            "fabric"
+                        ]
                     }
                 }
             }
