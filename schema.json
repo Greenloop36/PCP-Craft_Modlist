@@ -40,6 +40,10 @@
                         "type": "string",
                         "description": "The unique ID of the mod used for API requests."
                     },
+                    "internal_mod_id": {
+                        "type": "string",
+                        "description": "The internal mod ID used to check dependencies."
+                    },
                     "status": {
                         "type": "string",
                         "description": "Whether the mod is in use or removed.",
