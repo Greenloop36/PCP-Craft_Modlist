@@ -362,7 +362,7 @@
         },
         {
             "name": "Forgified Fabric API",
-            "version": "${file.jarVersion}",
+            "version": "0.116.15+2.3.6+1.21.1",
             "hash": "1fe1ca9f440cd30c86186e42505694b70ececc11",
             "hash512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
             "internal_mod_id": "fabric_api",
@@ -398,7 +398,7 @@
         },
         {
             "name": "Kiwi Library",
-            "version": "${file.jarVersion}",
+            "version": "15.8.7+neoforge",
             "hash": "d5c1d9f814bf146459f6e5e169c744c3e5bc184e",
             "hash512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
             "internal_mod_id": "kiwi",
@@ -530,7 +530,7 @@
         },
         {
             "name": "Snow! Real Magic!",
-            "version": "${file.jarVersion}",
+            "version": "12.2.7+neoforge",
             "hash": "1c910ffbb04af8c2e00d032fa29bb6365fd72594",
             "hash512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
             "internal_mod_id": "snowrealmagic",
