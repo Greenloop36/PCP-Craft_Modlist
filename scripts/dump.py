@@ -5,6 +5,9 @@ import json, tomllib
 import tempfile
 import hashlib
 
+SAVE_TO: str = "./candidate.json"
+READ_FROM: str = "./mods"
+
 def add_defaults(d: dict) -> dict:
     return d | {
         'source': '',
@@ -96,7 +99,8 @@ def analyse(dir: str):
     return mod_list
 
 def main():
-    dir_to_analyse = filedialog.askdirectory(title="Select directory to analyse")
+    # dir_to_analyse = filedialog.askdirectory(title="Select directory to analyse")
+    dir_to_analyse = READ_FROM
     if not os.path.exists(dir_to_analyse): return messagebox.showerror("Error", "Invalid directory.")
 
     try:
@@ -106,7 +110,8 @@ def main():
         raise e
         # return messagebox.showerror("Error", f'Error whilst analysing path:\n"{dir_to_analyse}"\n\n{e}')
 
-    save_to: str = filedialog.asksaveasfilename()
+    # save_to: str = filedialog.asksaveasfilename()
+    save_to = SAVE_TO
 
     with open(save_to, "w") as file:
         file.write(json.dumps({
