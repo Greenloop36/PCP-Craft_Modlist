@@ -26,10 +26,16 @@ def parse_manifest(m: str) -> dict:
 
     return result
 
-def parse_neoforge(path: str, hash: str, hash512: str) -> dict:
-    with open(path, "r") as file:
+def parse_neoforge(base_path: str, hash: str, hash512: str) -> dict:
+    with open(os.path.join(base_path, 'neoforge.mods.toml'), "r") as file:
         toml = tomllib.loads(file.read())
         mod_information: dict = toml['mods'][0]
+
+        if mod_information['version'] == '${file.jarVersion}':
+            with open(os.path.join(base_path, 'MANIFEST.MF')) as manifest_file:
+                manifest = parse_manifest(manifest_file.read())
+
+                mod_information['version'] = manifest['Implementation-Version']
 
         return add_defaults({
             'name': mod_information['displayName'],
@@ -70,12 +76,13 @@ def analyse(dir: str):
                         mod.extractall(tempdir)
                 
                     print(f'    Analyse...')
+                    neoforge_base_path: str = os.path.join(tempdir, "META-INF")
                     neoforge_path: str = os.path.join(tempdir, "META-INF", "neoforge.mods.toml")
                     fabric_path: str = os.path.join(tempdir, "META-INF", "MANIFEST.MF")
 
                     if os.path.exists(neoforge_path):
                         # continue
-                        mod_list.append(parse_neoforge(neoforge_path, mod_hash, mod_hash512))
+                        mod_list.append(parse_neoforge(neoforge_base_path, mod_hash, mod_hash512))
                     elif os.path.exists(fabric_path):
                         mod_list.append(parse_fabric(fabric_path, mod_hash, mod_hash512))
                     else:
