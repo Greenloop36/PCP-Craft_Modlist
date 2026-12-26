@@ -35,19 +35,22 @@ def parse_neoforge(path: str, hash: str, hash512: str) -> dict:
             'name': mod_information['displayName'],
             'version': mod_information['version'],
             'hash': hash,
-            'hash512': hash512
+            'hash512': hash512,
+            'internal_mod_id': mod_information['modId']
         })
 
+# Actually only just for Connector, so rename this later
+# Fabric uses basically the same mods.toml as the above function
 def parse_fabric(path: str, hash: str, hash512: str) -> dict:
     with open(path, "r") as file:
         manifest = parse_manifest(file.read())
-        print(manifest)
 
         return add_defaults({
             'name': manifest['Implementation-Title'],
             'version': manifest['Implementation-Version'],
             'hash': hash,
-            'hash512': hash512
+            'hash512': hash512,
+            'internal_mod_id': manifest['Implementation-Title']
         })
 
 def analyse(dir: str):
