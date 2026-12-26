@@ -19,7 +19,7 @@ class ModNotFoundError(Exception):
 
 # Main
 def request_ratelimit() -> None:
-    sleep_time: float = 1 / 60
+    sleep_time: float = 1 / REQUESTS_PER_MINUTE
 
     return time.sleep(sleep_time)
 
