@@ -180,7 +180,7 @@ def main():
         for mod in failed_mods:
             print(f'    | {mod["name"]} ({mod["version"]})')
 
-    print(json.dumps(mod_list, indent=4))
+    # print(json.dumps(mod_list, indent=4))
     save_as: str = SAVE_LOCATION + (datetime.datetime.now().strftime("%Y-%m-%d %H-%M-%S")) + ".json"
 
     with open(os.path.abspath(save_as), "w") as file:

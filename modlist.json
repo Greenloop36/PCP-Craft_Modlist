@@ -3,14 +3,15 @@
     "mod_list": [
         {
             "name": "Analog Audio",
-            "version": "0.1.5-hotfix.1",
-            "hash": "0dbee94c7d315d51a7a2c819c22f1c1235663277",
+            "version": "0.1.6",
+            "hash": "0a056a34c036eb6b870235159bebfa2303c6e1cc",
             "hash512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e",
             "internal_mod_id": "analogaudio",
-            "source": "",
-            "mod_id": "",
-            "status": "",
-            "remarks": []
+            "source": "modrinth",
+            "mod_id": "iMAVG2nH",
+            "status": "active",
+            "remarks": [],
+            "version_id": "DSp3lee6"
         },
         {
             "name": "Applied Energistics 2",
